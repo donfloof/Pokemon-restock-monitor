@@ -2,10 +2,10 @@ name: Pokemon Restock Monitor
 
 on:
   schedule:
-  workflow_dispatch:
-
-permissions:
-  contents: write  # Allows GitHub to save state.json so it doesn't spam you
+    - cron: '*/10 * * * *' # Runs every 10 minutes
+  workflow_dispatch: # Lets you click a button to test it manually anytime
+  permissions:
+  contents: write 
 
 jobs:
   check-stock:
@@ -26,12 +26,3 @@ jobs:
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: python pokemon_monitor.py
-
-      - name: Save stock state
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add state.json
-          git diff --staged --quiet || (git commit -m "Update stock state" && git push)
-
-name: Pokemon Restock Monitor
