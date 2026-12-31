@@ -1,0 +1,27 @@
+name: Pokemon Restock Monitor
+
+on:
+  schedule:
+    # Runs every 10 minutes (minimum allowed by GitHub is 5 minutes: "*/5 * * * *")
+    - cron: "*/10 * * * *"
+  workflow_dispatch: # Lets you click a button to test it manually anytime
+
+jobs:
+  check-stock:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install requests beautifulsoup4
+
+      - name: Run stock monitor
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: python pokemon_monitor.py
