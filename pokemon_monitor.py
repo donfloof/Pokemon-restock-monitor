@@ -3,7 +3,6 @@ import re
 import requests
 from bs4 import BeautifulSoup
 
-# Loaded securely from GitHub Secrets (do NOT hardcode your URL here)
 DISCORD_WEBHOOK_URL = os.environ["DISCORD_WEBHOOK_URL"]
 
 PRODUCTS = [
