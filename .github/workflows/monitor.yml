@@ -2,13 +2,11 @@ name: Pokemon Restock Monitor
 
 on:
   schedule:
-    # Runs every 15 minutes, 24/7
     - cron: "*/15 * * * *"
-
-  workflow_dispatch: # Lets you click "Run workflow" to test manually anytime
+  workflow_dispatch:
 
 permissions:
-  contents: write  # Allows GitHub to save state.json so it doesn't spam you
+  contents: write
 
 jobs:
   check-stock:
